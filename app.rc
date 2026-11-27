@@ -1,0 +1,5 @@
+#include "app_resources.h"
+IDR_MENU_HTML RCDATA "menu.html"
+IDR_LAUNCHER_HTML RCDATA "launcher.html"
+IDR_DRIVER_SYS RCDATA "rr_driver.sys"
+1 24 "app.manifest"

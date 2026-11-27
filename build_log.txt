@@ -1,0 +1,99 @@
+[1/9] rr_esp.c
+rr_esp.c
+[2/9] rr_game.c
+rr_game.c
+[3/9] rr_mem.c
+rr_mem.c
+[4/9] rr_unity.c
+rr_unity.c
+[5/9] rr_chain.c
+rr_chain.c
+[6/9] rr_draw.c
+rr_draw.c
+rr_aim.c
+rr_silent.c
+rr_weapon.c
+rr_recoil_input.cpp
+rr_los_geom.c
+rr_los_capture.c
+rr_los_runtime.c
+rr_los.c
+[7/9] gpu.cpp + menu_webview.cpp
+gpu.cpp
+gpu.cpp(8): warning C4005: '_CRT_SECURE_NO_WARNINGS': ridefinizione macro
+gpu.cpp(8): note: '_CRT_SECURE_NO_WARNINGS' dichiarato in precedenza sulla riga di comando
+menu_webview.cpp
+[8/9] rr_spawn.c rr_nodescan.c rr_classscan.c + rr_find.c
+rr_spawn.c
+rr_nodescan.c
+rr_classscan.c
+rr_find.c
+[9/9] resources + link
+Premere un tasto per continuare . . . [23:10:56] br_launcher_run
+[23:15:42] br_launcher_run
+[23:15:46] licenza ok
+[23:16:54] br_launcher_run
+[23:19:25] br_launcher_run
+[23:19:30] licenza ok, salvata
+[23:19:33] br_launcher_run
+[23:19:54] licenza ok, salvata
+[23:19:55] avvio gioco
+[23:20:20] br_launcher_run
+[23:20:23] licenza ok, salvata
+[23:20:24] avvio gioco
+[23:22:27] br_launcher_run
+[23:22:30] licenza scritta
+[23:22:30] licenza ok, salvata
+[23:22:33] avvio gioco
+[23:22:50] br_launcher_run
+[23:22:59] licenza scritta
+[23:22:59] licenza ok, salvata
+[23:26:26] br_launcher_run
+[23:26:27] hello: chiave trovata, len 8
+[23:26:27] hello: sblocco automatico
+[23:26:56] avvio gioco
+[23:26:56] br_launcher_run: uscita, licenza ok
+[23:26:56] br_start_menu
+[23:27:32] br_launcher_run
+[23:27:32] hello: chiave trovata, len 8
+[23:27:33] hello: sblocco automatico
+[23:35:07] br_launcher_run: uscita, licenza ok
+[23:35:07] br_start_menu
+[23:35:21] br_launcher_run
+[23:35:22] hello: chiave trovata, len 8
+[23:35:22] hello: sblocco automatico
+[23:35:26] driver: file non disponibile
+[23:35:40] br_launcher_run: uscita, licenza ok
+[23:35:40] br_start_menu
+[23:35:43] br_launcher_run
+[23:35:43] hello: chiave trovata, len 8
+[23:35:43] hello: sblocco automatico
+[23:35:44] driver: file non disponibile
+[23:35:51] br_launcher_run: uscita, licenza ok
+[23:35:51] br_start_menu
+[23:35:56] br_launcher_run
+[23:35:57] hello: chiave trovata, len 8
+[23:35:57] hello: sblocco automatico
+[23:35:59] driver: file non disponibile
+[23:36:25] br_launcher_run: uscita, licenza ok
+[23:36:25] br_start_menu
+[23:40:10] br_launcher_run
+[23:40:11] hello: chiave trovata, len 8
+[23:40:11] hello: sblocco automatico
+[23:40:12] avvio gioco
+[23:40:12] br_launcher_run: uscita, licenza ok
+[23:40:12] br_start_menu
+[23:40:21] br_request_toggle
+[23:40:22] br_request_toggle
+[23:40:24] br_request_toggle
+[23:40:24] br_request_toggle
+[23:40:28] br_request_toggle
+[23:40:28] br_request_toggle
+[23:40:29] br_request_toggle
+[23:40:30] br_request_toggle
+[23:40:31] br_request_toggle
+[23:40:31] br_request_toggle
+[23:40:32] br_request_toggle
+[23:40:33] br_request_toggle
+[23:42:40] br_request_toggle
+[23:42:41] br_request_toggle

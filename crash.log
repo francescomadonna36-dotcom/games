@@ -1,0 +1,20 @@
+119226187 exception=C0000005 address=00007FFD5A3149E6 module=C:\WINDOWS\SYSTEM32\ntdll.dll rva=0x649E6
+  frame[0] C:\WINDOWS\SYSTEM32\ntdll.dll+0x649E6
+  frame[1] C:\WINDOWS\SYSTEM32\ntdll.dll+0x2FCB4
+  frame[2] C:\WINDOWS\SYSTEM32\ntdll.dll+0x2FAE2
+  frame[3] C:\Users\Francesco\Desktop\codice sorgente\RobRunPort.exe+0x89A2
+  frame[4] C:\Users\Francesco\Desktop\codice sorgente\RobRunPort.exe+0xDB35
+  frame[5] C:\Users\Francesco\Desktop\codice sorgente\RobRunPort.exe+0x179AF
+  frame[6] C:\Users\Francesco\Desktop\codice sorgente\RobRunPort.exe+0x415FA
+  frame[7] C:\WINDOWS\System32\KERNEL32.DLL+0x17374
+  frame[8] C:\WINDOWS\SYSTEM32\ntdll.dll+0x4CC91
+119232609 exception=C0000005 address=00007FFD5A3149E6 module=C:\WINDOWS\SYSTEM32\ntdll.dll rva=0x649E6
+  frame[0] C:\WINDOWS\SYSTEM32\ntdll.dll+0x649E6
+  frame[1] C:\WINDOWS\SYSTEM32\ntdll.dll+0x2FCB4
+  frame[2] C:\WINDOWS\SYSTEM32\ntdll.dll+0x2FAE2
+  frame[3] C:\Users\Francesco\Desktop\codice sorgente\RobRunPort.exe+0x89A2
+  frame[4] C:\Users\Francesco\Desktop\codice sorgente\RobRunPort.exe+0xDB35
+  frame[5] C:\Users\Francesco\Desktop\codice sorgente\RobRunPort.exe+0x179AF
+  frame[6] C:\Users\Francesco\Desktop\codice sorgente\RobRunPort.exe+0x415FA
+  frame[7] C:\WINDOWS\System32\KERNEL32.DLL+0x17374
+  frame[8] C:\WINDOWS\SYSTEM32\ntdll.dll+0x4CC91

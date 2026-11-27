@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexa Studios</title>
+<style>
+:root { color-scheme: dark; --accent: #b3a1ff; --accent-soft: #b3a1ff22; --text: #f3f1f8; --muted: #9b9aa9; }
+* { box-sizing: border-box; }
+html,body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { font: 13px/1.5 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif; color: var(--text); background: #111216; }
+button,input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible,input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+#app { position: absolute; inset: 0; overflow: hidden; border: 1px solid #34343d; border-radius: 14px; background: radial-gradient(circle at 72% 48%,#251c37 0%,#15141c 38%,#111216 78%); }
+#network { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gate { position: relative; z-index: 2; display: grid; place-items: center; height: 100%; padding: 30px; }
+.gate-window { position: absolute; top: 13px; right: 15px; display: flex; gap: 3px; }
+.gate-content { width: min(100%, 390px); text-align: center; }
+.gate-logo { display: block; width: 92px; height: 92px; margin: 0 auto 18px; object-fit: cover; border-radius: 13px; box-shadow: 0 0 35px var(--accent-soft); }
+.gate-logo:not([src]),.gate-logo[src=""] { display: none; }
+.gate .eyebrow { display: block; }
+.gate h1 { margin: 10px 0 8px; font-size: 28px; }
+.gate-intro { margin: 0 0 27px; color: #aaa9b6; font-size: 12px; }
+.gate .key-wrap { height: 47px; border-color: #696277; }
+.gate .primary { width: 100%; height: 43px; margin-top: 15px; }
+.gate #gate-status { min-height: 19px; margin: 12px 0 0; color: #aaa9b6; font-size: 11px; }
+.gate #gate-status.error { color: #ff909e; }
+.gate-footer { position: absolute; bottom: 16px; left: 0; right: 0; color: #777682; font-size: 10px; text-align: center; }
+.shell { position: relative; display: flex; flex-direction: column; height: 100%; }
+header { height: 58px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 17px; border-bottom: 1px solid #ffffff0a; background: #16161bb8; user-select: none; }
+.drag { -webkit-app-region: drag; }
+.brand-logo { width: 36px; height: 36px; object-fit: cover; border-radius: 9px; box-shadow: 0 0 18px var(--accent-soft); }
+.brand-logo:not([src]),.brand-logo[src=""] { display: none; }
+.brand { min-width: 0; }
+.brand b { display: block; font-size: 14px; letter-spacing: .01em; }
+.brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+.spacer { flex: 1; }
+.session-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; margin-right: 12px; border: 1px solid #ffffff16; border-radius: 20px; background: #1f1d26bd; color: #aaa8b3; font-size: 10.5px; }
+.session-pill:before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.window-button { width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: #9e9eab; font-size: 21px; line-height: 1; }
+.window-button:hover { background: #ffffff17; color: white; }
+.window-button.close:hover { background: #6a303b; }
+.body { display: flex; flex: 1; min-height: 0; }
+aside { width: 154px; flex: none; padding: 28px 10px; border-right: 1px solid #ffffff0c; background: #14141960; }
+.section-label { display: block; margin: 0 10px 12px; color: #777782; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+nav { display: grid; gap: 7px; }
+nav button { height: 42px; display: flex; align-items: center; gap: 11px; padding: 0 12px; text-align: left; color: #a4a3ae; background: transparent; border: 1px solid transparent; border-radius: 5px; }
+nav button svg { width: 17px; height: 17px; }
+nav button:hover { background: #ffffff0e; color: white; }
+nav button.active { color: var(--text); background: #ffffff09; border-color: #ffffff0c; font-weight: 650; }
+nav button.active:before { content: ''; position: absolute; left: 12px; width: 3px; height: 19px; border-radius: 3px; background: var(--accent); }
+main { flex: 1; min-width: 0; padding: 48px 30px 35px; overflow: auto; }
+.eyebrow { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+h1 { margin: 11px 0 10px; font-size: 33px; line-height: 1.12; font-weight: 650; letter-spacing: -.04em; }
+.intro { max-width: 510px; margin: 0 0 29px; color: #aaa9b6; font-size: 13px; }
+.hero { min-height: 275px; }
+.hero h1 { margin-top: 8px; font-size: 32px; }
+.hero .intro { max-width: 510px; margin-bottom: 16px; }
+.hero .primary { min-width: 145px; }
+.settings-line { display: flex; align-items: center; gap: 18px; width: min(100%, 510px); padding: 18px 0; border-top: 1px solid #ffffff19; border-bottom: 1px solid #ffffff19; }
+.settings-line strong { display: block; font-size: 12px; }
+.settings-line small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+.settings-line .spacer { flex: 1; }
+.card { width: min(100%,520px); padding: 21px 23px 22px; border: 1px solid #ffffff18; border-radius: 12px; background: #1b1a22db; box-shadow: 0 18px 48px #0004; backdrop-filter: blur(10px); }
+.card-title { margin: 0 0 4px; font-size: 15px; font-weight: 650; }
+.card-note { margin: 0 0 19px; color: var(--muted); font-size: 11px; }
+label.field-name { display: block; margin: 0 0 8px; color: #c9c7d2; font-size: 11px; font-weight: 600; }
+.key-wrap { display: flex; align-items: center; height: 42px; border: 1px solid #474450; border-radius: 7px; background: #121218; }
+.key-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+#gate-key { flex: 1; min-width: 0; height: 100%; padding: 0 12px; border: 0; outline: 0; background: transparent; color: white; font-size: 13px; letter-spacing: .05em; }
+#gate-key::placeholder { color: #777481; letter-spacing: normal; }
+#reveal { width: 53px; height: 31px; margin-right: 5px; border: 0; border-radius: 5px; background: #ffffff0d; color: var(--muted); font-size: 11px; }
+#reveal:hover { color: white; }
+.actions { display: flex; align-items: center; gap: 13px; margin-top: 17px; }
+.primary { min-width: 150px; height: 39px; padding: 0 17px; border: 0; border-radius: 7px; color: #171222; background: var(--accent); font-size: 12px; font-weight: 700; box-shadow: 0 0 25px var(--accent-soft); }
+.primary:hover { filter: brightness(1.12); }
+.primary:disabled { opacity: .65; cursor: wait; }
+.hint { color: #858490; font-size: 11px; }
+#status { min-height: 18px; margin: 14px 0 0; color: #b9b8c3; font-size: 11px; }
+#status.error { color: #ff909e; }
+#status.ok { color: #a5e6c9; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid #ffffff12; }
+.setting-row strong { display: block; font-size: 12px; }
+.setting-row small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+#accent-picker { width: 48px; height: 34px; padding: 2px; border: 1px solid #504b5e; border-radius: 7px; background: #141319; cursor: pointer; }
+#accent-picker::-webkit-color-swatch-wrapper { padding: 1px; }
+#accent-picker::-webkit-color-swatch { border: 0; border-radius: 4px; }
+#accent-code { color: var(--accent); font: 11px ui-monospace,'Cascadia Mono',monospace; }
+footer { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-top: 1px solid #ffffff14; background: #141419b8; color: #777682; font-size: 10px; }
+.ready-pill { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; color: #c5c0d0; }
+.ready-pill:before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 7px var(--accent); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px var(--accent); }
+footer .credit { margin-left: 10px; }
+@media(max-width:700px) { aside { width: 125px; } main { padding: 28px 25px; } h1 { font-size: 26px; } }
+
+/* Match the in-game menu's flat graphite and blue theme. */
+:root { --accent: #2f70ff; --accent-soft: #2f70ff24; --text: #f1f1f2; --muted: #aeb1b8; }
+body { background: #141414; }
+#app { border: 0; border-radius: 2px; background: #141414; }
+#network { display: none; }
+.gate-content { width: min(100%, 430px); padding: 27px 28px 21px; border-radius: 5px; background: #18181a; }
+.gate-logo { width: 78px; height: 78px; margin-bottom: 15px; border-radius: 5px; box-shadow: none; }
+.gate h1 { font-size: 25px; }
+.gate-intro { color: #aeb1b8; }
+.gate .key-wrap { border-color: #343638; }
+.gate-footer { color: #797d84; }
+.shell { background: #141414; }
+header { background: #1d1f20; border-color: #292a2c; }
+.brand-logo { border-radius: 5px; box-shadow: none; }
+.session-pill { border: 0; border-radius: 4px; background: #303235; color: #e1e2e4; }
+.window-button { border-radius: 4px; }
+aside { width: 215px; padding: 22px 12px; border: 0; background: #1d1f20; }
+.section-label { color: #999da6; }
+nav button { height: 36px; border: 0; border-radius: 7px; color: #d6d7da; }
+nav button:hover { background: #292b2d; }
+nav button.active { border: 0; background: #323337; color: #fff; font-weight: 600; }
+nav button.active:before { display: none; }
+main { padding: 31px 27px; background: #141414; }
+.eyebrow { color: var(--accent); }
+.intro { color: #aeb1b8; }
+.card { border: 0; border-radius: 5px; background: #18181a; box-shadow: none; backdrop-filter: none; }
+.key-wrap { border-color: #343638; border-radius: 4px; background: #141414; }
+#reveal { background: #303235; border-radius: 4px; }
+.primary { border-radius: 4px; color: #fff; box-shadow: none; }
+.settings-line,.setting-row { border-color: #292a2c; }
+#accent-picker { border-color: #343638; border-radius: 4px; background: #202123; }
+footer { border-color: #292a2c; background: #1d1f20; color: #9699a1; }
+@media(max-width:700px) { aside { width: 155px; } main { padding: 24px 18px; } }
+
+/* CATKID-inspired launcher layout with the menu's graphite and blue palette. */
+#app { border: 0; border-radius: 2px; background: #111314; }
+#network { display: block; z-index: 0; }
+.gate,.shell { position: relative; z-index: 1; background: transparent; }
+header { height: 35px; gap: 8px; padding: 0 10px; border: 0; background: #1e2021; }
+.brand-logo { width: 23px; height: 23px; border-radius: 3px; }
+.brand b { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.brand small { display: none; }
+.window-button { width: 27px; height: 27px; font-size: 19px; }
+.body { background: transparent; }
+aside { width: 150px; padding: 17px 14px; border: 0; background: transparent; }
+.section-label { display: none; }
+nav { gap: 9px; }
+nav button { position: relative; height: 35px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #999c9f; font-size: 14px; font-weight: 600; }
+nav button svg { display: none; }
+nav button:hover { background: transparent; color: #fff; }
+nav button.active { background: transparent; border: 0; color: #fff; }
+nav button.active:before { display: block; left: 0; top: auto; bottom: -2px; width: 17px; height: 3px; border-radius: 2px; background: var(--accent); }
+main { padding: 27px 24px 38px; background: transparent; }
+.eyebrow { display: none; }
+.hero { min-height: 0; }
+.hero h1 { margin: 0 0 24px; font-size: 32px; line-height: 1.1; letter-spacing: -.025em; }
+#home .intro { display: none; }
+#settings .intro { display: block; max-width: 480px; margin: 0 0 20px; }
+.hero .primary { min-width: 100px; height: 34px; padding: 0 15px; font-size: 13px; }
+.primary { border-radius: 5px; background: var(--accent); color: #fff; box-shadow: none; }
+#status { margin-top: 12px; }
+.settings-line { width: min(100%,480px); border-color: #303234; }
+#accent-picker { border-color: #424547; }
+footer { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; padding: 0 14px; border: 0; background: transparent; }
+footer .credit { margin-left: 5px; }
+.gate { padding: 36px 20px; }
+.gate::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 35px; background: #1e2021; }
+.gate::after { content: 'HEXA STUDIOS'; position: absolute; top: 9px; left: 11px; color: #f3f3f4; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.gate-window { z-index: 3; top: 4px; right: 7px; }
+.gate-content { width: min(100%,320px); padding: 0; border: 0; border-radius: 0; background: transparent; }
+.gate-logo { width: 64px; height: 64px; margin-bottom: 18px; border-radius: 5px; box-shadow: none; }
+.gate h1 { margin: 7px 0 7px; font-size: 23px; }
+.gate-intro { margin-bottom: 21px; color: #a9adaf; }
+.gate .key-wrap { height: 43px; border-color: #444749; }
+.gate .primary { height: 41px; margin-top: 14px; }
+.gate-footer { color: #7e8285; }
+@media(max-width:700px) { aside { width: 120px; } main { padding: 24px 16px; } }
+
+/* Spoof panel. */
+.spoof-head { display: flex; gap: 9px; margin-bottom: 14px; }
+.spoof-input { width: min(100%,480px); height: 36px; margin-bottom: 16px; padding: 0 11px; border: 1px solid #424547; border-radius: 5px; background: #141414; color: #f1f1f2; font-size: 12px; }
+.spoof-input::placeholder { color: #7d8084; }
+.spoof-meter { display: flex; align-items: center; gap: 11px; width: min(100%,480px); }
+.spoof-track { flex: 1; height: 6px; border-radius: 3px; overflow: hidden; background: #26282a; }
+.spoof-fill { height: 100%; width: 0; background: var(--accent); transition: width .18s linear; }
+.spoof-count { min-width: 44px; color: #8d9096; font: 11px ui-monospace,'Cascadia Mono',monospace; text-align: right; }
+.spoof-state { margin: 11px 0 9px; color: #b6b9bf; font-size: 11px; }
+.spoof-state.err { color: #ff8f8f; }
+.spoof-state.warn { color: #ffbe6a; }
+.spoof-state.ok { color: #8fe0b0; }
+.spoof-log { width: min(100%,480px); max-height: 178px; overflow-y: auto; padding: 10px 12px; border: 1px solid #26282a; border-radius: 5px; background: #101112; font: 11px/1.65 ui-monospace,'Cascadia Mono',monospace; color: #b9bcc2; }
+.spoof-line.step { color: #c3c6cc; }
+.spoof-line.ok { color: #8fe0b0; }
+.spoof-line.warn { color: #ffbe6a; }
+.spoof-line.err { color: #ff8f8f; }
+.spoof-line.rx { color: #6f7278; }
+.spoof-line.end { color: #8d9096; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="network" aria-hidden="true"></canvas>
+  <div id="gate" class="gate">
+    <div class="gate-window"><button class="window-button" id="gate-minimize" type="button" aria-label="Minimize">−</button><button class="window-button close" id="gate-close" type="button" aria-label="Close">×</button></div>
+    <div class="gate-content">
+      <img id="gate-logo" class="gate-logo" src="METTI_QUI_IMG" alt="Hexa Studios logo">
+      <span class="eyebrow">Hexa Studios</span>
+      <h1>Enter your license key</h1>
+      <p class="gate-intro">Unlock your session to access Home and Settings.</p>
+      <div class="key-wrap"><input id="gate-key" type="password" autocomplete="off" spellcheck="false" placeholder="License key" aria-label="License key"><button id="reveal" type="button">Show</button></div>
+      <button id="unlock" class="primary" type="button">Unlock</button>
+      <p id="gate-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="gate-footer">Created by 17nexii</div>
+  </div>
+  <div id="shell" class="shell" hidden>
+    <header id="header">
+      <img id="brand-logo" class="brand-logo" alt="Hexa Studios logo">
+      <div class="brand"><b>Hexa Studios</b><small>ROB RUN overlay</small></div>
+      <div class="spacer"></div>
+      <button class="window-button" id="minimize" type="button" aria-label="Minimize">−</button>
+      <button class="window-button close" id="close" type="button" aria-label="Close">×</button>
+    </header>
+    <div class="body">
+      <aside><span class="section-label">HEXA STUDIOS</span><nav aria-label="Sections">
+        <button id="home-tab" class="active" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 9 8-6 8 6v8H2V9Z"/><path d="M8 17v-5h4v5"/></svg>Launch</button>
+        <button id="spoof-tab" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="14" height="9" rx="1.6"/><path d="M7 6V4h6v2M7 11h6"/></svg>Spoof</button>
+        <button id="driver-tab" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="6" width="8" height="8" rx="1.4"/><path d="M8.5 2.5v3.5M11.5 2.5v3.5M8.5 14v3.5M11.5 14v3.5M2.5 8.5H6M2.5 11.5H6M14 8.5h3.5M14 11.5h3.5"/></svg>Driver</button>
+        <button id="settings-tab" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h14M3 10h14M3 15h14"/><circle cx="7" cy="5" r="2" fill="#141419"/><circle cx="13" cy="10" r="2" fill="#141419"/><circle cx="9" cy="15" r="2" fill="#141419"/></svg>Settings</button>
+      </nav></aside>
+      <main>
+        <section id="home" class="hero">
+          <span class="eyebrow">OVERLAY READY</span>
+          <h1>ROB RUN</h1>
+          <p class="intro">Start the game through Steam. The overlay opens when ROB RUN is ready.</p>
+          <button id="start" class="primary" type="button">Launch</button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </section>
+        <section id="spoof" class="hero" hidden>
+          <h1>Spoof</h1>
+          <div class="spoof-head">
+            <button id="spoof-run" class="primary" type="button">Spoof</button>
+            <button id="spoof-restore" class="primary" type="button">Restore</button>
+          </div>
+          <input id="spoof-hwid" class="spoof-input" type="text" maxlength="64" placeholder="Put Fake Hwid Here" spellcheck="false" autocomplete="off" aria-label="Put Fake Hwid Here">
+          <div class="spoof-meter">
+            <div class="spoof-track"><div id="spoof-bar" class="spoof-fill"></div></div>
+            <span id="spoof-count" class="spoof-count"></span>
+          </div>
+          <div id="spoof-state" class="spoof-state">Idle</div>
+          <div id="spoof-log" class="spoof-log"></div>
+        </section>
+        <section id="driver" class="hero" hidden>
+          <h1>Driver</h1>
+          <div class="spoof-head">
+            <button id="driver-install" class="primary" type="button">Install driver</button>
+            <button id="driver-remove" class="primary" type="button">Remove driver</button>
+          </div>
+          <div id="driver-state" class="spoof-state">Idle</div>
+          <div id="driver-log" class="spoof-log"></div>
+        </section>
+        <section id="settings" class="hero" hidden>
+          <span class="eyebrow">PREFERENCES</span>
+          <h1>Settings</h1>
+          <p class="intro">Choose the main color for this launcher. The in-game menu keeps its own blue theme.</p>
+          <div class="settings-line"><span><strong>Primary color</strong><small>Saved for your next session</small></span><span class="spacer"></span><output id="accent-code">#2F70FF</output><input id="accent-picker" type="color" value="#2f70ff" aria-label="Primary color"></div>
+        </section>
+      </main>
+    </div>
+    <footer><i class="dot"></i><span>Hexa Studios</span><span class="credit">Created by 17nexii</span></footer>
+  </div>
+</div>
+<script>
+const bridge = window.chrome && window.chrome.webview;
+const $ = id => document.getElementById(id);
+const send = message => { if (bridge) bridge.postMessage(message); };
+send('launcher:hello');
+window.addEventListener('error', event => send('launcher:pageerror:' + (event.message || 'error') + ' @' + (event.lineno || 0)));
+if ($('gate-logo').getAttribute('src')) $('brand-logo').src = $('gate-logo').getAttribute('src');
+let accent = '#2f70ff';
+let unlocked = false;
+function setAccent(hex) {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
+  accent = hex.toLowerCase();
+  document.documentElement.style.setProperty('--accent', accent);
+  document.documentElement.style.setProperty('--accent-soft', accent + '22');
+  $('accent-picker').value = accent;
+  $('accent-code').textContent = accent.toUpperCase();
+}
+function page(which) {
+  if (!unlocked) return;
+  $('home').hidden = which !== 'home';
+  $('spoof').hidden = which !== 'spoof';
+  $('driver').hidden = which !== 'driver';
+  $('settings').hidden = which !== 'settings';
+  $('home-tab').classList.toggle('active', which === 'home');
+  $('spoof-tab').classList.toggle('active', which === 'spoof');
+  $('driver-tab').classList.toggle('active', which === 'driver');
+  $('settings-tab').classList.toggle('active', which === 'settings');
+}
+$('home-tab').onclick = () => page('home');
+$('spoof-tab').onclick = () => page('spoof');
+$('driver-tab').onclick = () => page('driver');
+$('settings-tab').onclick = () => page('settings');
+let dragStart = null;
+$('header').addEventListener('pointerdown', event => {
+  if (event.target.closest('button')) return;
+  dragStart = [event.screenX, event.screenY];
+  $('header').setPointerCapture(event.pointerId);
+});
+$('header').addEventListener('pointermove', event => {
+  if (!dragStart) return;
+  send('drag:' + [event.screenX,event.screenY,
+       event.screenX-dragStart[0],event.screenY-dragStart[1]].join(','));
+});
+function endDrag() { if (dragStart) send('dragend:'); dragStart = null; }
+$('header').addEventListener('pointerup', endDrag);
+$('header').addEventListener('pointercancel', endDrag);
+$('accent-picker').oninput = event => { setAccent(event.target.value); send('accent:' + accent); };
+$('close').onclick = () => send('launcher:close');
+$('minimize').onclick = () => send('launcher:minimize');
+$('gate-close').onclick = () => send('launcher:close');
+$('gate-minimize').onclick = () => send('launcher:minimize');
+$('reveal').onclick = () => {
+  const field = $('gate-key'); field.type = field.type === 'password' ? 'text' : 'password';
+  $('reveal').textContent = field.type === 'password' ? 'Show' : 'Hide';
+};
+function status(text, kind='') { $('status').textContent = text; $('status').className = kind; }
+function gateStatus(text, kind='') { $('gate-status').textContent = text; $('gate-status').className = kind; }
+function unlock() {
+  const key = $('gate-key').value;
+  if (!key) { gateStatus('Enter your license key first.', 'error'); $('gate-key').focus(); return; }
+  $('unlock').disabled = true;
+  gateStatus('Checking license key…');
+  send('license:' + key);
+  if (!bridge) { $('unlock').disabled = false; gateStatus('Preview: launcher bridge unavailable.', 'error'); }
+}
+function start() {
+  if (!unlocked) return;
+  $('start').disabled = true;
+  status('Starting ROB RUN…');
+  send('launcher:start');
+  if (!bridge) { $('start').disabled = false; status('Preview: launcher bridge unavailable.', 'error'); }
+}
+$('unlock').onclick = unlock;
+$('start').onclick = start;
+$('gate-key').addEventListener('keydown', event => { if (event.key === 'Enter') unlock(); });
+window.addEventListener('keydown', event => { if (event.key === 'Escape') send('launcher:close'); });
+
+/* ---- spoof panel: independent listener ---- */
+(function () {
+  var runBtn = $('spoof-run'), restoreBtn = $('spoof-restore');
+  var hwidIn = $('spoof-hwid'), bar = $('spoof-bar');
+  var countEl = $('spoof-count'), stateEl = $('spoof-state'), logEl = $('spoof-log');
+  if (!logEl) return;
+
+  var busy = false, doneN = 0, totalN = 0, watchdog = 0;
+
+  function line(text, kind) {
+    var row = document.createElement('div');
+    row.className = 'spoof-line ' + (kind || 'step');
+    row.textContent = text;
+    logEl.appendChild(row);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function setState(text, kind) {
+    if (!stateEl) return;
+    stateEl.textContent = text;
+    stateEl.className = 'spoof-state ' + (kind || '');
+  }
+  function progress(n, t) {
+    if (t > 0) totalN = t;
+    if (n >= 0) doneN = n;
+    var pct = totalN > 0 ? Math.min(100, (doneN * 100) / totalN) : 0;
+    if (bar) bar.style.width = pct.toFixed(1) + '%';
+    if (countEl) countEl.textContent = totalN > 0 ? doneN + ' / ' + totalN : '';
+  }
+  function busyOn(on) {
+    busy = on;
+    if (runBtn) runBtn.disabled = on;
+    if (restoreBtn) restoreBtn.disabled = on;
+    if (!on) { clearTimeout(watchdog); watchdog = 0; }
+  }
+  function arm() {
+    clearTimeout(watchdog);
+    watchdog = setTimeout(function () {
+      if (!busy) return;
+      line('No answer from the host for 90s. Buttons unlocked.', 'warn');
+      setState('Stalled', 'warn');
+      busyOn(false);
+    }, 90000);
+  }
+
+  function handle(payload) {
+    if (!payload) { line('(empty message)', 'warn'); return; }
+    arm();
+    var m = /^(\d+)\/(\d+):([\s\S]*)$/.exec(payload);
+    if (m) {
+      progress(parseInt(m[1], 10), parseInt(m[2], 10));
+      line('[' + m[1] + '/' + m[2] + '] ' + m[3], 'step');
+      setState(m[3], 'run');
+      return;
+    }
+    var cut = payload.indexOf(':');
+    var kind = cut < 0 ? payload : payload.slice(0, cut);
+    var text = cut < 0 ? '' : payload.slice(cut + 1);
+    if (kind === 'ok') { line(text || 'OK', 'ok'); setState(text || 'OK', 'ok'); }
+    else if (kind === 'warn') { line(text || 'Warning', 'warn'); setState(text || 'Warning', 'warn'); }
+    else if (kind === 'err') { line(text || 'Error', 'err'); setState(text || 'Error', 'err'); busyOn(false); }
+    else if (kind === 'needadmin') { line('Run the launcher as administrator.', 'err'); setState('Administrator required', 'err'); busyOn(false); }
+    else if (kind === 'done') { progress(totalN, totalN); line(text || 'Spoof complete', 'ok'); setState(text || 'Spoof complete', 'ok'); }
+    else if (kind === 'end') { line('Ended.', 'end'); busyOn(false); }
+    else { line(payload, 'step'); }
+  }
+
+  if (bridge) bridge.addEventListener('message', function (event) {
+    var msg = String(event.data || '');
+    if (msg.indexOf('launcher:spoof-rx:') === 0) { line('rx ' + msg.slice(18), 'rx'); return; }
+    if (msg.indexOf('launcher:spoof:') === 0) handle(msg.slice(15));
+  });
+
+  function run() {
+    if (busy) return;
+    var fake = (hwidIn && hwidIn.value ? hwidIn.value : '').trim().slice(0, 64);
+    busyOn(true); progress(0, 0); logEl.textContent = '';
+    if (!fake) line('No fake HWID typed: a random identity will be used.', 'warn');
+    setState('Starting...', 'run'); arm();
+    if (bridge) bridge.postMessage('launcher:spoof:' + fake);
+    else { line('Bridge unavailable.', 'err'); busyOn(false); }
+  }
+  function restore() {
+    if (busy) return;
+    busyOn(true); progress(0, 0); logEl.textContent = '';
+    setState('Restoring...', 'run'); arm();
+    if (bridge) bridge.postMessage('launcher:spoof:restore');
+    else { line('Bridge unavailable.', 'err'); busyOn(false); }
+  }
+
+  if (runBtn) runBtn.onclick = run;
+  if (restoreBtn) restoreBtn.onclick = restore;
+})();
+
+/* ---- driver panel: independent listener ---- */
+(function () {
+  var installBtn = $('driver-install'), removeBtn = $('driver-remove');
+  var stateEl = $('driver-state'), logEl = $('driver-log');
+  if (!logEl) return;
+
+  var busy = false, watchdog = 0;
+
+  function line(text, kind) {
+    var row = document.createElement('div');
+    row.className = 'spoof-line ' + (kind || 'step');
+    row.textContent = text;
+    logEl.appendChild(row);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function setState(text, kind) {
+    if (!stateEl) return;
+    stateEl.textContent = text;
+    stateEl.className = 'spoof-state ' + (kind || '');
+  }
+  function busyOn(on) {
+    busy = on;
+    if (installBtn) installBtn.disabled = on;
+    if (removeBtn) removeBtn.disabled = on;
+    if (!on) { clearTimeout(watchdog); watchdog = 0; }
+  }
+  function arm() {
+    clearTimeout(watchdog);
+    watchdog = setTimeout(function () {
+      if (!busy) return;
+      line('No answer from the host for 60s. Buttons unlocked.', 'warn');
+      setState('Stalled', 'warn');
+      busyOn(false);
+    }, 60000);
+  }
+
+  function handle(payload) {
+    if (!payload) { line('(empty message)', 'warn'); return; }
+    arm();
+    var cut = payload.indexOf(':');
+    var kind = cut < 0 ? payload : payload.slice(0, cut);
+    var text = cut < 0 ? '' : payload.slice(cut + 1);
+    if (kind === 'step') { line(text || 'Working...', 'step'); setState(text || 'Working...', 'run'); }
+    else if (kind === 'ok') { line(text || 'OK', 'ok'); setState(text || 'OK', 'ok'); }
+    else if (kind === 'err') { line(text || 'Error', 'err'); setState(text || 'Error', 'err'); busyOn(false); }
+    else if (kind === 'needadmin') { line('Run the launcher as administrator.', 'err'); setState('Administrator required', 'err'); busyOn(false); }
+    else if (kind === 'done') { line(text || 'Driver ready', 'ok'); setState(text || 'Driver ready', 'ok'); busyOn(false); }
+    else if (kind === 'end') { line('Ended.', 'end'); busyOn(false); }
+    else { line(payload, 'step'); }
+  }
+
+  if (bridge) bridge.addEventListener('message', function (event) {
+    var msg = String(event.data || '');
+    if (msg.indexOf('launcher:driver:') === 0) handle(msg.slice(15));
+  });
+
+  function request(command) {
+    if (busy) return;
+    busyOn(true); logEl.textContent = '';
+    setState('Working...', 'run'); arm();
+    if (bridge) bridge.postMessage('launcher:driver:' + command);
+    else { line('Bridge unavailable.', 'err'); busyOn(false); }
+  }
+
+  if (installBtn) installBtn.onclick = function () { request('install'); };
+  if (removeBtn) removeBtn.onclick = function () { request('remove'); };
+})();
+
+/* A quiet moving network follows the selected accent. */
+const canvas = $('network'), ctx = canvas.getContext('2d');
+let nodes = [], width = 0, height = 0;
+function resize() {
+  const r = canvas.getBoundingClientRect(); width = r.width; height = r.height;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!nodes.length) for (let i = 0; i < 44; i++)
+    nodes.push({x: Math.random()*width, y: Math.random()*height,
+                vx: (Math.random()-.5)*.23, vy: (Math.random()-.5)*.23});
+}
+window.addEventListener('resize', resize); resize();
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+  const rgb = [1,3,5].map(i => parseInt(accent.slice(i,i+2),16));
+  for (const n of nodes) {
+    n.x += n.vx; n.y += n.vy;
+    if (n.x < 0 || n.x > width) n.vx *= -1;
+    if (n.y < 0 || n.y > height) n.vy *= -1;
+  }
+  for (let i=0;i<nodes.length;i++) for (let j=i+1;j<nodes.length;j++) {
+    const a=nodes[i], b=nodes[j], dx=a.x-b.x, dy=a.y-b.y, d=Math.hypot(dx,dy);
+    if (d > 160) continue;
+    ctx.strokeStyle=`rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(1-d/160)*.13})`;
+    ctx.lineWidth=.8; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  }
+  for (const n of nodes) {
+    ctx.fillStyle=`rgba(${rgb[0]},${rgb[1]},${rgb[2]},.33)`;
+    ctx.beginPath(); ctx.arc(n.x,n.y,1.6,0,Math.PI*2); ctx.fill();
+  }
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+if (bridge) bridge.addEventListener('message', event => {
+  const message = String(event.data || '');
+  if (message.startsWith('launcher:accent:')) setAccent(message.slice(16));
+  else if (message === 'launcher:unlocked') {
+    unlocked = true;
+    $('gate-key').value = '';
+    $('gate').hidden = true;
+    $('shell').hidden = false;
+    page('home');
+  } else if (message.startsWith('launcher:error:')) {
+    const error = message.slice(15);
+    if (unlocked) { $('start').disabled = false; status(error, 'error'); }
+    else { $('unlock').disabled = false; gateStatus(error, 'error'); }
+  } else if (message.startsWith('launcher:status:')) status(message.slice(16), 'ok');
+});
+</script>
+</body>
+</html>
